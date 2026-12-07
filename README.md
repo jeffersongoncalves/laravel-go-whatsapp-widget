@@ -2,6 +2,10 @@
 
 # Laravel Go WhatsApp Widget
 
+[![Release](https://img.shields.io/github/v/release/jeffersongoncalves/laravel-go-whatsapp-widget?style=flat-square)](https://github.com/jeffersongoncalves/laravel-go-whatsapp-widget/releases)
+[![Tests](https://img.shields.io/github/actions/workflow/status/jeffersongoncalves/laravel-go-whatsapp-widget/tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/jeffersongoncalves/laravel-go-whatsapp-widget/actions/workflows/tests.yml)
+[![License](https://img.shields.io/github/license/jeffersongoncalves/laravel-go-whatsapp-widget?style=flat-square)](LICENSE.md)
+
 A floating WhatsApp contact widget for [Laravel for Go](https://go.laravel.com): your active agents in a popup, each linking to a signed redirect page that forwards the visitor to `wa.me`, plus a token-protected JSON list of agents. Views, CSS, JS, icons and the notification sound are embedded in the module.
 
 Go port of [jeffersongoncalves/laravel-whatsapp-widget](https://github.com/jeffersongoncalves/laravel-whatsapp-widget).
