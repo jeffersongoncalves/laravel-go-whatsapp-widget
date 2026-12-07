@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="{{.Lang}}">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.T.RedirectingTo}} {{.Agent.Name}}...</title>
+    <meta name="robots" content="noindex, nofollow">
+    <script type="text/javascript"{{with cspNonce}} nonce="{{.}}"{{end}}>
+        var ww_whatsapp_chat_redirect = {{.WhatsAppURL}};
+    </script>
+    {{.Styles}}
+    <link rel="stylesheet" href="{{vendorAsset "whatsapp-widget" "css/wa-redirect.css"}}">
+    <script src="{{vendorAsset "whatsapp-widget" "js/wa-redirect.js"}}" defer{{with cspNonce}} nonce="{{.}}"{{end}}></script>
+</head>
+<body>
+<div class="agent-forward">
+    <p class="ww-whatsapp-chat-loading-connect"></p>
+    <div class="agent-avatar">
+        <img width="150" height="150" class="avatar ww-image" alt="{{.Agent.Name}}" src="{{.Avatar}}"/>
+    </div>
+    <h1>{{.Agent.Name}}</h1>
+    <div class="number">
+        <img class="wa-icon" alt="+{{.Agent.Phone}}" src="{{.RedirectIcon}}"/>
+        <label>{{.Agent.Phone}}</label>
+    </div>
+    <div class="lds-spinner">
+        <div></div><div></div><div></div><div></div><div></div><div></div>
+        <div></div><div></div><div></div><div></div><div></div><div></div>
+    </div>
+</div>
+</body>
+</html>

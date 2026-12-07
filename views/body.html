@@ -1,0 +1,55 @@
+<div class="ww-container ww-floating {{if eq .Position "left"}}bottom-left{{else}}bottom-right{{end}}">
+    <span id="contact-trigger" class="ww-whatsapp-icon-only">
+        <img class="icon" alt="{{.T.IconAlt}}" src="{{.TriggerIcon}}">
+    </span>
+    <div id="notification-badge">{{len .Agents}}</div>
+    <ul class="ww-whatsapp-content">
+        <li class="ww-content-header">
+            <a class="close-chat" title="{{.T.CloseTitle}}">{{.T.Close}}</a>
+            <img class="icon" alt="{{.T.IconAlt}}" src="{{.TriggerIcon}}">
+            <h5>
+                {{.Name}}
+                <span>{{if .Closed}}{{.Status}}{{else}}{{.T.WeAreAvailable}}{{end}}</span>
+            </h5>
+        </li>
+        {{- range .Agents}}
+        <li class="{{if $.Closed}}unavailable{{else}}available{{end}}">
+            <a class="ww-whatsapp-button" target="_blank" data-agent="{{.ID}}" data-number="{{.Phone}}" rel="nofollow" href="{{.Link}}">
+                <img width="60" height="60" class="ww-whatsapp-avatar ww-image" alt="{{.Name}}" src="{{.Avatar}}"/>
+                <span class="ww-whatsapp-text">
+                    <span class="ww-whatsapp-label">
+                        <span class="status">{{if $.Closed}}{{$.T.Offline}}{{else}}{{$.T.Online}}{{end}}</span>
+                    </span>
+                    {{.Name}}
+                </span>
+            </a>
+        </li>
+        {{- end}}
+        <li class="ww-content-footer">
+            <p></p>
+        </li>
+    </ul>
+    {{- if and .Audio (not .Closed)}}
+    <audio id="ww-whatsapp-audio" preload="auto">
+        <source src="{{vendorAsset "whatsapp-widget" "midia/alert.mp3"}}" type="audio/mpeg"/>
+    </audio>
+    <script type="text/javascript"{{with cspNonce}} nonce="{{.}}"{{end}}>
+        var playSingleDay = {{.PlayAudioDaily}};
+        var date = new Date();
+        date.setTime(+date + (24 * 60 * 60 * 1000));
+
+        setTimeout(function () {
+            var audio = document.getElementById('ww-whatsapp-audio');
+            if (document.cookie.indexOf("play=") == -1) {
+                document.cookie = "play=true;expires=" + date.toGMTString() + "; path=/";
+            } else if (playSingleDay) {
+                return;
+            }
+            var promise = audio.play();
+            if (promise !== undefined) {
+                promise.catch(function () {});
+            }
+        }, 3000)
+    </script>
+    {{- end}}
+</div>
