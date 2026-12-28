@@ -127,7 +127,12 @@ func TestRedirect(t *testing.T) {
 
 	client.Get("/whatsapp-widget/redirect/1").AssertStatus(403)
 	client.Get(strings.Replace(link, "agent=1", "agent=2", 1)).AssertStatus(403)
-	client.Get(link[:len(link)-1] + "0").AssertStatus(403)
+	// Tamper the signature's last character; "0" alone is a no-op when it already ends in "0".
+	tampered := "0"
+	if strings.HasSuffix(link, "0") {
+		tampered = "1"
+	}
+	client.Get(link[:len(link)-1] + tampered).AssertStatus(403)
 	missing, err := whatsappwidget.From(ctx).Link(ctx, whatsappwidget.Agent{ID: 999, Phone: "1"})
 	ok(t, err)
 	client.Get(missing).AssertStatus(404)
